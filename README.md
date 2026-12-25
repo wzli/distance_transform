@@ -15,7 +15,7 @@ Self-explanatory, see [distance_transform.h](./distance_transform.h)
 #define WIDTH 1000
 int src_img[WIDTH * WIDTH]; 
 int dst_img[(WIDTH + 1) * (WIDTH + 1)]; 
-square_distance_transform(dst_img, src_img, WIDTH, WIDTH);
+square_distance_transform_2d(dst_img, src_img, WIDTH, WIDTH);
 ```
 ## Demo
 ```
@@ -25,7 +25,7 @@ make
 >>>
 saved original.pgm
 saved manhattan_distance_transform.pgm
-saved square_distance_transform.pgm
+saved distance_transform.pgm
 ```
 ### Original Image
 ![Original Image](./original.png)
