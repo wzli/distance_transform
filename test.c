@@ -10,7 +10,11 @@ static int transformed_image[(WIDTH + 1) * (WIDTH + 1)];
 
 static void save_to_pgm(const char* file_name, const int* image, int x_len, int y_len) {
     FILE* pgm_file = fopen(file_name, "wb");
-    fprintf(pgm_file, "P5\n%u %u\n%u\n", x_len, y_len, 255);
+    if (!pgm_file) {
+        perror(file_name);
+        return;
+    }
+    fprintf(pgm_file, "P5\n%d %d\n%d\n", x_len, y_len, 255);
     for (int y = 0; y < y_len; ++y) {
         for (int x = 0; x < x_len; ++x) {
             unsigned char pixel = PIXEL(image, x_len, x, y) > 255 ? 255 : PIXEL(image, x_len, x, y);
@@ -44,7 +48,7 @@ int main() {
         transformed_image[i] = sqrtf(transformed_image[i]);
     }
     save_to_pgm("distance_transform.pgm", transformed_image, WIDTH, WIDTH);
-    printf("saved square_distance_transform.pgm\n");
+    printf("saved distance_transform.pgm\n");
 
     return 0;
 }
